@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseli Veículos | Premium Cars em Catolé do Rocha</title>
+    <meta name="description" content="Joseli Veículos: Excelência em automóveis em Catolé do Rocha. Procedência garantida, taxas exclusivas e atendimento premium.">
+    
+    <!-- Google Fonts: Montserrat (Títulos) e Lato (Corpo) para leitura mais agradável -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIÁVEIS E CONFIGURAÇÕES PREMIUM --- */
+        :root {
+            /* Paleta da Marca (Logo) */
+            --bg-dark: #0a0a0a; /* Preto Profundo */
+            --bg-dark-secondary: #141414;
+            --brand-gold: #FFD700; /* Amarelo Ouro Original */
+            --brand-red: #DC143C; /* Vermelho Racing Original */
+            
+            --text-main: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            
+            /* Tipografia */
+            --font-display: 'Montserrat', sans-serif;
+            --font-body: 'Lato', sans-serif;
+            
+            /* UI Elements */
+            --border-radius: 8px;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra mais marcada para o dark mode */
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .text-gold {
+            color: var(--brand-gold);
+        }
+
+        .text-red {
+            color: var(--brand-red);
+        }
+
+        .section-padding {
+            padding: 80px 5%;
+        }
+
+        /* --- HEADER PROFISSIONAL --- */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid var(--brand-red); /* Linha vermelha sutil abaixo do header */
+            padding: 0.8rem 5%; /* Padding reduzido para a logo encaixar melhor */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo Imagem no Header */
+        .brand-logo-img {
+            max-height: 60px; /* Altura máxima controlada */
+            width: auto;
+            transition: var(--transition);
+            /* Garante que a logo fique nítida */
+            image-rendering: -webkit-optimize-contrast;
+        }
+        
+        .brand-logo-img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--brand-gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--brand-gold);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-header {
+            background: transparent;
+            border: 1px solid var(--brand-gold);
+            color: var(--brand-gold);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cta-header:hover {
+            background: var(--brand-gold);
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Gradiente ajustado para preto profundo */
+            background: linear-gradient(90deg, #0a0a0a 0%, rgba(10,10,10,0.95) 35%, rgba(10,10,10,0.4) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .badge {
+            background-color: rgba(220, 20, 60, 0.15); /* Vermelho translúcido */
+            color: var(--brand-red);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(220, 20, 60, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-red);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: #b01030;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(220, 20, 60, 0.6);
+        }
+
+        /* --- DIFERENCIAIS (CLEAN) --- */
+        .features {
+            background-color: var(--bg-dark);
+            position: relative;
+            margin-top: -50px;
+            z-index: 10;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-dark-secondary);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: left;
+            border-top: 3px solid transparent; /* Borda topo para detalhe */
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--brand-gold); /* Detalhe amarelo no hover */
+            background: #1a1a1a;
+            box-shadow: var(--card-shadow);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--brand-gold);
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #FFF;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* --- ESTOQUE (INVENTORY) --- */
+        .stock-section {
+            background-color: var(--bg-dark);
+        }
+
+        .stock-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Filtros de Estoque */
+        .stock-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-secondary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--brand-gold);
+            color: var(--brand-gold);
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        /* Grid de Veículos */
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stock-card {
+            background: var(--bg-dark-secondary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stock-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .stock-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--brand-red);
+            color: white;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-family: var(--font-display);
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 1rem;
+        }
+
+        .card-price {
+            font-size: 1.3rem;
+            color: var(--brand-gold);
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            font-family: var(--font-display);
+        }
+
+        .card-btn {
+            margin-top: auto;
+            display: block;
+            text-align: center;
+            background: transparent;
+            border: 1px solid var(--text-secondary);
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .card-btn:hover {
+            background: #25D366;
+            border-color: #25D366;
+            color: white;
+        }
+
+        .card-btn i {
+            margin-right: 8px;
+        }
+
+        /* --- SOBRE NÓS (ELEGANT) --- */
+        .about-section {
+            background-color: var(--bg-dark);
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            /* Flex para alinhar */
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto; /* Correção para proporção */
+            max-height: 500px; /* Limite para não ficar gigante em telas grandes */
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            filter: grayscale(20%);
+            transition: var(--transition);
+            border-bottom: 4px solid var(--brand-red); /* Detalhe vermelho */
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%);
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Logo na seção Sobre */
+        .about-logo-img {
+            max-width: 180px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .subtitle {
+            color: var(--brand-gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+
+        .stats-grid {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2.5rem;
+            color: var(--brand-gold);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-item span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- CTA STRIP --- */
+        .cta-strip {
+            background: linear-gradient(90deg, #181818 0%, #202020 100%);
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Faixa decorativa vermelha */
+        .cta-strip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--brand-red);
+        }
+
+        .cta-strip h2 {
+            margin-bottom: 1rem;
+        }
+
+        .whatsapp-btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn-large:hover {
+            background-color: #1faf53;
+            transform: scale(1.05);
+        }
+
+        /* --- LOCALIZAÇÃO E FOOTER --- */
+        footer {
+            background-color: #050505;
+            padding-top: 80px;
+            border-top: 2px solid var(--brand-gold); /* Linha amarela no topo do footer */
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5% 60px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--brand-red);
+            padding-left: 10px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: var(--brand-gold);
+            padding-left: 5px;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .contact-info i {
+            color: var(--brand-gold);
+            margin-top: 5px;
+        }
+
+        .footer-bottom {
+            background-color: #000;
+            padding: 20px 5%;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* --- WHATSAPP FLOAT --- */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+            background-color: #20b857;
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav {
+                display: none; /* Em produção: Menu Hambúrguer */
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .features {
+                margin-top: 0;
+                padding-top: 50px;
+            }
+            
+            .about-image {
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="brand-logo-link">
+            <!-- 
+                IMPORTANTE: Salve sua logo como "logo.png" na mesma pasta.
+                Fallback em texto caso a imagem não carregue.
+            -->
+            <img src="./logo.png" 
+                 alt="Joseli Veículos" 
+                 class="brand-logo-img"
+                 onerror="this.onerror=null; this.src='https://placehold.co/200x60/transparent/FFD700?text=JOSELI+VE%C3%8DCULOS';">
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#inicio" class="active">Início</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#estoque">Estoque</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+            </ul>
+        </nav>
+
+        <a href="https://wa.me/5583999185882" class="cta-header">
+            <i class="fab fa-whatsapp"></i> Atendimento
+        </a>
+
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="badge">Catolé do Rocha - PB</span>
+            <h1>EXPERIÊNCIA <span class="text-gold">PREMIUM</span> <br>EM CADA DETALHE.</h1>
+            <p>Descubra uma seleção exclusiva de veículos novos e seminovos com procedência garantida e as melhores condições de negociação da região.</p>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#estoque" class="btn-primary">
+                    Ver Estoque <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="features" id="diferenciais">
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="icon-box">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h3>Financiamento Ágil</h3>
+                <p>Aprovação de crédito rápida e desburocratizada. Trabalhamos com as principais financeiras do mercado para garantir as menores taxas.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="icon-box">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Garantia de Procedência</h3>
+                <p>Todos os nossos veículos passam por rigorosa vistoria cautelar. Segurança total para você e sua família.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="icon-box">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Negociação Transparente</h3>
+                <p>Valorizamos seu usado na troca e oferecemos descontos especiais para pagamentos via PIX.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: ESTOQUE -->
+    <section id="estoque" class="section-padding stock-section">
+        <div class="stock-header">
+            <span class="subtitle">Oportunidades Únicas</span>
+            <h2>ESTOQUE <span class="text-gold">ATUALIZADO</span></h2>
+        </div>
+
+        <!-- Filtros Visuais (Para experiência UX) -->
+        <div class="stock-filters">
+            <button class="filter-btn active">Todos</button>
+            <button class="filter-btn">Motos</button>
+            <button class="filter-btn">Carros</button>
+        </div>
+
+        <div class="stock-grid">
+            
+            <!-- 1. Honda POP 110I ES -->
+            <div class="stock-card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">Novo</span>
+                    <!-- Imagem ilustrativa - Substitua pela foto real -->
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Honda POP 110I ES">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Honda POP 110I ES</h3>
+                    <div class="card-details">
+                        <span>Pronta Entrega</span>
+                        <span>0 Km</span>
+                    </div>
+                    <div class="card-price" style="font-size: 1.1rem; color: #ccc;">Sob Consulta</div>
+                    <a href="https://wa.me/5583999185882?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Honda%20POP%20110I%20ES" class="card-btn">
+                        <i class="fab fa-whatsapp"></i> Tenho Interesse
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Honda BIZ EX -->
+            <div class="stock-card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">Destaque</span>
+                    <img src="https://images.unsplash.com/photo-1591638961793-e4d0cb5a31a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Honda BIZ EX">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Honda BIZ EX</h3>
+                    <div class="card-details">
+                        <span>Completa</span>
+                        <span>0 Km</span>
+                    </div>
+                    <div class="card-price" style="font-size: 1.1rem; color: #ccc;">Sob Consulta</div>
+                    <a href="https://wa.me/5583999185882?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Honda%20BIZ%20EX" class="card-btn">
+                        <i class="fab fa-whatsapp"></i> Tenho Interesse
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Honda CG 160 FAN -->
+            <div class="stock-card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge" style="background-color: var(--brand-red);">Líder de Vendas</span>
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Honda CG 160 FAN">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Honda CG 160 FAN</h3>
+                    <div class="card-details">
+                        <span>Flex</span>
+                        <span>0 Km</span>
+                    </div>
+                    <div class="card-price" style="font-size: 1.1rem; color: #ccc;">Sob Consulta</div>
+                    <a href="https://wa.me/5583999185882?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Honda%20CG%20160%20FAN" class="card-btn">
+                        <i class="fab fa-whatsapp"></i> Tenho Interesse
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Honda BROS CBS -->
+            <div class="stock-card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">Trail</span>
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Honda BROS CBS">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Honda NXR 160 BROS CBS</h3>
+                    <div class="card-details">
+                        <span>Freio CBS</span>
+                        <span>0 Km</span>
+                    </div>
+                    <div class="card-price" style="font-size: 1.1rem; color: #ccc;">Sob Consulta</div>
+                    <a href="https://wa.me/5583999185882?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Honda%20BROS%20CBS" class="card-btn">
+                        <i class="fab fa-whatsapp"></i> Tenho Interesse
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5. Honda BROS ABS -->
+            <div class="stock-card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge" style="background-color: var(--brand-gold); color: black;">Top de Linha</span>
+                    <img src="https://images.unsplash.com/photo-1622185135505-2d795043906a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Honda BROS ABS">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Honda NXR 160 BROS ABS</h3>
+                    <div class="card-details">
+                        <span>Freio ABS</span>
+                        <span>0 Km</span>
+                    </div>
+                    <div class="card-price" style="font-size: 1.1rem; color: #ccc;">Sob Consulta</div>
+                    <a href="https://wa.me/5583999185882?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Honda%20BROS%20ABS" class="card-btn">
+                        <i class="fab fa-whatsapp"></i> Tenho Interesse
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6. Honda XRE Sahara 300 -->
+            <div class="stock-card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">Lançamento</span>
+                    <img src="https://images.unsplash.com/photo-1558980394-a3099ed53abb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Honda XRE Sahara 300">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Honda XRE Sahara 300</h3>
+                    <div class="card-details">
+                        <span>Adventure</span>
+                        <span>0 Km</span>
+                    </div>
+                    <div class="card-price" style="font-size: 1.1rem; color: #ccc;">Sob Consulta</div>
+                    <a href="https://wa.me/5583999185882?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20XRE%20Sahara%20300" class="card-btn">
+                        <i class="fab fa-whatsapp"></i> Tenho Interesse
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section class="about-section" id="sobre">
+        <div class="container">
+            <div class="about-image">
+                <!-- 
+                     AJUSTE DE PROPORÇÃO CORRIGIDO:
+                     Removido height fixa de 450px. Agora usa height: auto com max-height para não distorcer.
+                     Salve sua imagem como "IMG.png".
+                -->
+                <img src="./IMG.png" 
+                     alt="Joseli Veículos - Nossa Loja" 
+                     onerror="this.src='https://images.unsplash.com/photo-1565514020176-6c2235c29255?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"
+                     style="">
+            </div>
+            
+            <div class="about-content">
+                <!-- LOGO INSERIDA AQUI NA SEÇÃO SOBRE -->
+                <img src="./logo.png" 
+                     alt="Joseli Veículos Logo" 
+                     class="about-logo-img"
+                     onerror="this.style.display='none'">
+
+                <div class="section-header">
+                    <span class="subtitle">Nossa História</span>
+                    <h2>REFERÊNCIA EM QUALIDADE</h2>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    Localizada no coração de Catolé do Rocha, a <strong>Joseli Veículos</strong> construiu sua reputação baseada em honestidade e respeito ao cliente. Entendemos que comprar um carro é a realização de um sonho, por isso, nosso atendimento é consultivo e focado em suas necessidades reais.
+                </p>
+                <p style="color: var(--text-secondary);">
+                    Não vendemos apenas automóveis; entregamos soluções de mobilidade com o padrão de qualidade que você merece.
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <span>Procedência</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Top</h4>
+                        <span>Avaliação</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Strip -->
+    <section class="cta-strip">
+        <h2>Pronto para fazer o <span class="text-gold">melhor negócio?</span></h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+            Nossa equipe está online agora para tirar suas dúvidas e fazer uma simulação sem compromisso.
+        </p>
+        <a href="https://wa.me/5583999185882" class="whatsapp-btn-large">
+            <i class="fab fa-whatsapp"></i> Falar com Consultor
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <!-- Logo no Footer -->
+                <div class="brand-logo" style="margin-bottom: 1rem; width: fit-content;">
+                    <span class="logo-main" style="font-size: 1.5rem;">JOSELI</span>
+                    <span class="logo-sub" style="letter-spacing: 3px;">VEÍCULOS</span>
+                </div>
+                <p>Sua concessionária de confiança em Catolé do Rocha e região.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Links Rápidos</h4>
+                <a href="#inicio">Início</a>
+                <a href="#estoque">Estoque Atualizado</a>
+                <a href="#sobre">Sobre a Loja</a>
+                <a href="#contato">Fale Conosco</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contato & Localização</h4>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <!-- Link para o Google Maps -->
+                        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Dep.+Américo+Maia+-+Centro,+Catolé+do+Rocha+-+PB" target="_blank" style="margin-bottom: 0; display: inline-block;">
+                            Av. Dep. Américo Maia - Centro,<br>Catolé do Rocha - PB
+                        </a>
+                    </li>
+                    <li>
+                        <i class="fab fa-whatsapp"></i> <!-- Ícone alterado para WhatsApp para indicar a ação -->
+                        <!-- Link para o WhatsApp -->
+                        <a href="https://wa.me/5583999185882" target="_blank" style="margin-bottom: 0; display: inline-block;">
+                            (83) 9 9918-5882
+                        </a>
+                    </li>
+                    <li>
+                        <i class="far fa-clock"></i>
+                        <span>Seg - Sex: 07h às 18h<br>Sáb: 07h às 13h</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2024 Joseli Veículos. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/5583999185882" class="wa-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
